@@ -62,6 +62,31 @@ app.post("/api/add-project", async (req, res) => {
     res.status(500).json({ error: "Server error while adding project" });
   }
 });
+app.post("/api/login", async (req, res) => {
+  try {
+    const { password } = req.body;
+    const isMatch = await bcrypt.compare(
+      password,
+      process.env.ADMIN_PASSWORD_HASH
+    );
+    if (!isMatch) {
+      return res.status(401).json({ error: "Invalid password" });
+    }
+    const token = jwt.sign({ role: "admin" }, process.env.JWT_SECRET, {
+      expiresIn: "1d",
+    });
+
+    res.cookie("adminToken", token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: false,
+    });
+    res.json({ message: "Logged in successfully" });
+  } catch (err) {
+    console.error("Login error:", err.message);
+    res.status(500).json({ error: "Server error during login" });
+  }
+});
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
