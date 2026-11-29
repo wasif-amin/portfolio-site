@@ -2,6 +2,32 @@ import React from "react";
 import "../styles.css";
 
 function Login() {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+
+    fetch("http://localhost:5001/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ password }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Invalid password");
+        return res.json();
+      })
+      .then((data) => {
+        console.log(data.message);
+        if (onLoginSuccess) onLoginSuccess();
+        navigate("/");
+      })
+      .catch((err) => setError(err.message));
+  }
+
   return (
     <div className="Project">
       <h1>enter password to login, Wasif</h1>
