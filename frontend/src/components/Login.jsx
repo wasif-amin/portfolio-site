@@ -32,8 +32,13 @@ function Login() {
   return (
     <div className="Project">
       <h1>enter password to login, Wasif</h1>
-      <form>
-        <input type="password" placeholder="password" />
+      <form onSubmit={handleSubmit}>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="password"
+        />
         <button type="submit">Submit</button>
       </form>
     </div>
