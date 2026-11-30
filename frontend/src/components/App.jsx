@@ -8,13 +8,22 @@ import Login from "./Login";
 
 export default function App() {
   const [projects, setProjects] = useState([]);
-  const [isAdmin, setIsAdmin] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     fetch(`http://localhost:5001/api/projects`)
       .then((res) => res.json())
       .then((data) => setProjects(data))
       .catch((err) => console.error("Error fetching projects:", err));
+    fetch("http://localhost:5001/api/check-auth", { credentials: "include" })
+      .then((res) => {
+        if (res.ok) {
+          setIsAdmin(true);
+        } else {
+          setIsAdmin(false);
+        }
+      })
+      .catch(() => setIsAdmin(false));
   }, []);
   console.log(projects);
   return (
@@ -26,7 +35,7 @@ export default function App() {
             path="/"
             element={
               <>
-                <CreateProject />
+                {isAdmin && <CreateProject />}
                 {projects.map((project, index) => (
                   <Project
                     key={index}
