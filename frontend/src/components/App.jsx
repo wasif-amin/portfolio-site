@@ -49,7 +49,10 @@ export default function App() {
               </>
             }
           />
-          <Route path="/Login" element={<Login />} />
+          <Route
+            path="/Login"
+            element={<Login onLoginSuccess={() => setIsAdmin(true)} />}
+          />
         </Routes>
       </div>
     </BrowserRouter>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles.css";
 
-function Login() {
+function Login({ onLoginSuccess }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -11,6 +11,7 @@ function Login() {
     e.preventDefault();
     setError("");
 
+    
     fetch("http://localhost:5001/api/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -26,7 +27,10 @@ function Login() {
         if (onLoginSuccess) onLoginSuccess();
         navigate("/");
       })
-      .catch((err) => setError(err.message));
+      .catch((err) => {
+        console.error("Error in login:", err);
+        setError(err.message);
+      });
   }
 
   return (
