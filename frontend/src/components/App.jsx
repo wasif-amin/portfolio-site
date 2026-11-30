@@ -8,6 +8,7 @@ import Login from "./Login";
 
 export default function App() {
   const [projects, setProjects] = useState([]);
+  const [isAdmin, setIsAdmin] = useState(false)
 
   useEffect(() => {
     fetch(`http://localhost:5001/api/projects`)

@@ -87,6 +87,11 @@ app.post("/api/login", async (req, res) => {
     res.status(500).json({ error: "Server error during login" });
   }
 });
+
+app.get("/api/check-auth", verifyAdmin, (req, res) => {
+  res.json({ isAdmin: true });
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
