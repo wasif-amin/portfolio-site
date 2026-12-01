@@ -87,6 +87,14 @@ app.post("/api/login", async (req, res) => {
     res.status(500).json({ error: "Server error during login" });
   }
 });
+app.post("/api/logout", (req, res) => {
+  res.clearCookie("adminToken", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
+  });
+  res.status(200).json({ message: "logged out" });
+});
 
 app.get("/api/check-auth", verifyAdmin, (req, res) => {
   res.json({ isAdmin: true });
