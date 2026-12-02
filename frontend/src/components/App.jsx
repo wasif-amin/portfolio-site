@@ -26,10 +26,25 @@ export default function App() {
       .catch(() => setIsAdmin(false));
   }, []);
   console.log(projects);
+
+  function handleLogout() {
+    fetch("http://localhost:5001/api/logout", {
+      method: "POST",
+      credentials: "include",
+    })
+      .then((res) => {
+        if (res.ok) {
+          setIsAdmin(false);
+        }
+      })
+      .catch((err) => console.error("Logout error:", err));
+  }
+   
+  }
   return (
     <BrowserRouter>
       <div className="App">
-        <Navbar />
+        <Navbar isAdmin={isAdmin} handleLogout={handleLogout}  />
         <Routes>
           <Route
             path="/"
