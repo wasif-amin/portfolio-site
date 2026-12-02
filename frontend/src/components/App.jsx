@@ -39,12 +39,11 @@ export default function App() {
       })
       .catch((err) => console.error("Logout error:", err));
   }
-   
-  }
+
   return (
     <BrowserRouter>
       <div className="App">
-        <Navbar isAdmin={isAdmin} handleLogout={handleLogout}  />
+        <Navbar isAdmin={isAdmin} handleLogout={handleLogout} />
         <Routes>
           <Route
             path="/"
