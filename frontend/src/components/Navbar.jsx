@@ -27,7 +27,7 @@ function Navbar({ isAdmin, handleLogout }) {
         )}
 
         <li>
-          <a href="#contact">Contact</a>
+          <a href="mailto:aminwasif96@gmail.com">Contact</a>
         </li>
       </ul>
     </nav>
