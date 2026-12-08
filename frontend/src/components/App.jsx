@@ -5,7 +5,7 @@ import CreateProject from "./CreateProject";
 import Navbar from "./Navbar";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./Login";
-
+import Hero from "./hero";
 export default function App() {
   const [projects, setProjects] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -44,11 +44,13 @@ export default function App() {
     <BrowserRouter>
       <div className="App">
         <Navbar isAdmin={isAdmin} handleLogout={handleLogout} />
+        <Hero />
         <Routes>
           <Route
             path="/"
             element={
               <>
+              
                 {isAdmin && <CreateProject />}
                 {projects.map((project, index) => (
                   <Project
