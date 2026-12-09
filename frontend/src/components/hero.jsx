@@ -18,7 +18,7 @@ function Hero() {
               projects😁
             </h1>
             <a href="https://github.com/wasif-amin" target="_blank">
-              <button class="btn">My Github</button>
+              <button className="btn">My Github</button>
             </a>
           </div>
         </div>
