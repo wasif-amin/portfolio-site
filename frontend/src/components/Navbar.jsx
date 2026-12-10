@@ -22,7 +22,7 @@ function Navbar({ isAdmin, handleLogout }) {
           </li>
         ) : (
           <li>
-            <Link to="/Login">Login</Link>
+            <Link to="/Login">Wasif's Login</Link>
           </li>
         )}
 
