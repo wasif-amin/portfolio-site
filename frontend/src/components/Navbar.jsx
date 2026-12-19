@@ -13,6 +13,11 @@ function Navbar({ isAdmin, handleLogout }) {
             GitHub
           </Link>
         </li>
+        <li>
+          <Link to="/Wasif%20F.%20Amin%20Resume.pdf" target="_blank">
+            Resume
+          </Link>
+        </li>
         {isAdmin ? (
           <li>
             <a
