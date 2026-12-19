@@ -6,7 +6,12 @@ function Navbar({ isAdmin, handleLogout }) {
       <div className="navbar-logo">Wasif F. Amin Portfolio</div>
       <ul className="navbar-links">
         <li>
-          <Link to="/">Home</Link>
+          <Link to="/">Projects</Link>
+        </li>
+        <li>
+          <Link to="https://github.com/wasif-amin" target="_blank">
+            GitHub
+          </Link>
         </li>
         {isAdmin ? (
           <li>
@@ -21,9 +26,7 @@ function Navbar({ isAdmin, handleLogout }) {
             </a>
           </li>
         ) : (
-          <li>
-            <Link to="/Login">Wasif's Login</Link>
-          </li>
+          <li></li>
         )}
 
         <li>
