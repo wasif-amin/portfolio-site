@@ -47,6 +47,9 @@ function Navbar({ isAdmin, handleLogout }) {
             </a>
           </li>
         )}
+        <li>
+          <a href="mailto:aminwasif96@gmail.com">Contact Me </a>
+        </li>
       </ul>
     </nav>
   );
