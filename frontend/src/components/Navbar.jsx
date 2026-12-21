@@ -20,7 +20,11 @@ function Navbar({ isAdmin, handleLogout }) {
           </Link>
         </li>
         <li>
-          <a href="https://github.com" target="_blank" rel="noreferrer">
+          <a
+            href="https://github.com/wasif-amin"
+            target="_blank"
+            rel="noreferrer"
+          >
             GitHub
           </a>
         </li>
