@@ -15,7 +15,7 @@ function Navbar({ isAdmin, handleLogout }) {
 
       <ul className={`navbar-links ${menuOpen ? "open" : ""}`}>
         <li>
-          <Link to="/" onClick={() => setMenuOpen(false)}>
+          <Link to="/projects" onClick={() => setMenuOpen(false)}>
             Projects
           </Link>
         </li>
