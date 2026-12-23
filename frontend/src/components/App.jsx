@@ -51,6 +51,7 @@ export default function App() {
             element={
               <>
                 {isAdmin && <CreateProject />}
+                <Hero />
                 {projects.map((project, index) => (
                   <Project
                     key={index}
