@@ -45,14 +45,24 @@ export default function App() {
     <BrowserRouter>
       <div className="App">
         <Navbar isAdmin={isAdmin} handleLogout={handleLogout} />
+
         <Routes>
-          <Route path="/" element={<Hero />} />
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                {isAdmin && <CreateProject />}
+              </>
+            }
+          />
+
           <Route
             path="/projects"
             element={
               <>
                 <Hero2 />
-                {isAdmin && <CreateProject />}
+
                 {projects.map((project, index) => (
                   <Project
                     key={index}
