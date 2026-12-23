@@ -5,7 +5,8 @@ import CreateProject from "./CreateProject";
 import Navbar from "./Navbar";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./Login";
-import Hero from "./hero";
+import { Hero, Hero2 } from "./hero";
+
 export default function App() {
   const [projects, setProjects] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -50,8 +51,8 @@ export default function App() {
             path="/projects"
             element={
               <>
+                <Hero2 />
                 {isAdmin && <CreateProject />}
-                <Hero />
                 {projects.map((project, index) => (
                   <Project
                     key={index}
