@@ -274,14 +274,16 @@ a {
 
 .sidebar {
   width: 25%;
-  background-color: blue;
-  color: white;
+  background-color: rgb(236, 247, 245);
+  color: #5d8aa8;
   padding: 20px;
+  text-align: left;
 }
 
 .main-content {
   width: 75%;
   padding: 20px;
+  background-color: rgb(138, 187, 189);
 }
 h2 {
   font-size: 30px;
