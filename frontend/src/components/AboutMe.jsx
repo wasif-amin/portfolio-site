@@ -5,7 +5,7 @@ function AboutMe() {
   return (
     <div className="page-layout">
       <aside className="sidebar">
-        <h2>Sidebar</h2>
+        <h2>About Me</h2>
         <p>Navigation or filters go here.</p>
       </aside>
 
