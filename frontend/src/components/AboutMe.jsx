@@ -15,7 +15,7 @@ function AboutMe() {
         <p>
           I enjoy writing code because it lets me exercise my creativity,
           problem solving, and critical thinking.So I build full stack web apps
-          with robust backends with user friendly interactive frontends.
+          with robust backends and user friendly interactive frontends.
         </p>
         <p>
           {" "}
