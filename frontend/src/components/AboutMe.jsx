@@ -20,7 +20,7 @@ function AboutMe() {
         <p>
           {" "}
           I love watching Marvel movies and reading books. And I think there's
-          nothing i adore more thank a good football sunday with family and
+          nothing i adore more than a good football sunday with family and
           friends! hit me up if you want to nerd out!
         </p>
         <a href="mailto:aminwasif96@gmail.com" className="btn">
