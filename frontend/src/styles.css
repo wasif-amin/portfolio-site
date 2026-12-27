@@ -222,7 +222,7 @@ a {
   text-decoration: none;
 }
 .navbar {
-  position: relative; /* Anchors the dropdown menu to the navbar */
+  position: relative; 
   display: flex;
   justify-content: space-between;
   align-items: center;
