@@ -6,7 +6,7 @@ import Navbar from "./Navbar";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./Login";
 import { Hero, Hero2 } from "./hero";
-
+import AboutMe from "./AboutMe";
 export default function App() {
   const [projects, setProjects] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -80,6 +80,7 @@ export default function App() {
             path="/Login"
             element={<Login onLoginSuccess={() => setIsAdmin(true)} />}
           />
+          <Route path="/about" element={<AboutMe />} />
         </Routes>
       </div>
     </BrowserRouter>
