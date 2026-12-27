@@ -284,9 +284,21 @@ a {
   width: 75%;
   padding: 20px;
   background-color: rgb(138, 187, 189);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 h2 {
   font-size: 30px;
   font-family: "Sacramento", cursive;
   font-size: 3rem;
+}
+.center-w {
+  font-size: 150px;
+  color: #5d8aa8;
+  font-family: "Sacramento", cursive;
+
+}
+h3 {
+  margin-bottom: 15px;
 }
