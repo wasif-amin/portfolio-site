@@ -293,8 +293,7 @@ a {
   align-items: center;
 }
 h2 {
-  font-size: 50px;
-  font-family: "Sacramento", cursive;
+  font-size: 30px;
 }
 .center-w {
   font-size: 150px;
@@ -311,4 +310,8 @@ h3 {
   white-space: nowrap;
   text-align: center;
   border: none;
+}
+.sidebar h2 {
+  font-size: 50px;
+  font-family: "Sacramento", cursive;
 }
