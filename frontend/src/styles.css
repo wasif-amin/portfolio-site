@@ -293,7 +293,8 @@ a {
   align-items: center;
 }
 h2 {
-  font-size: 30px;
+  font-size: 50px;
+  font-family: "Sacramento", cursive;
 }
 .center-w {
   font-size: 150px;
