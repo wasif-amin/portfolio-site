@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles.css";
 
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
+
 function Login({ onLoginSuccess }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -11,8 +13,7 @@ function Login({ onLoginSuccess }) {
     e.preventDefault();
     setError("");
 
-    
-    fetch("http://localhost:5001/api/login", {
+    fetch(`${API_URL}/api/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",

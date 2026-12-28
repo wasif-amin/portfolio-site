@@ -7,16 +7,19 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./Login";
 import { Hero, Hero2 } from "./hero";
 import AboutMe from "./AboutMe";
+
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
+
 export default function App() {
   const [projects, setProjects] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    fetch(`http://localhost:5001/api/projects`)
+    fetch(`${API_URL}/api/projects`)
       .then((res) => res.json())
       .then((data) => setProjects(data))
       .catch((err) => console.error("Error fetching projects:", err));
-    fetch("http://localhost:5001/api/check-auth", { credentials: "include" })
+      fetch(`${API_URL}/api/check-auth`, { credentials: "include" })
       .then((res) => {
         if (res.ok) {
           setIsAdmin(true);
@@ -29,7 +32,7 @@ export default function App() {
   console.log(projects);
 
   function handleLogout() {
-    fetch("http://localhost:5001/api/logout", {
+    fetch(`${API_URL}/api/logout`, {
       method: "POST",
       credentials: "include",
     })

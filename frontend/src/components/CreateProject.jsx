@@ -8,6 +8,8 @@ function CreateProject(props) {
     github_link: "",
     loom_link: "",
   });
+  const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
+
   function handleChange(event) {
     const { name, value } = event.target;
     setNewProject((prev) => {
@@ -20,7 +22,7 @@ function CreateProject(props) {
   function handleAddProject(event) {
     event.preventDefault();
 
-    fetch("http://localhost:5001/api/add-project", {
+    fetch(`${API_URL}/api/add-project`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
