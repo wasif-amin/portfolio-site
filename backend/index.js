@@ -30,7 +30,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:3000",
-      "https://" + "portfolio-site-six-sigma.vercel.app",
+      "https://" + "portfolio-site-six-sigma-72.vercel.app",
     ],
     credentials: true,
   })
