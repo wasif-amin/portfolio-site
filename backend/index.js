@@ -24,6 +24,7 @@ const pool = new Pool(
 );
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5001;
 
 app.use(
@@ -91,8 +92,8 @@ app.post("/api/login", async (req, res) => {
 
     res.cookie("adminToken", token, {
       httpOnly: true,
-      sameSite: "lax",
-      secure: false,
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      secure: process.env.NODE_ENV === "production",
     });
     res.json({ message: "Logged in successfully" });
   } catch (err) {
@@ -103,10 +104,10 @@ app.post("/api/login", async (req, res) => {
 app.post("/api/logout", (req, res) => {
   res.clearCookie("adminToken", {
     httpOnly: true,
-    sameSite: "lax",
-    secure: false,
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    secure: process.env.NODE_ENV === "production",
   });
-  res.status(200).json({ message: "logged out" });
+  res.status(200).json({ message: "Logged out" });
 });
 
 app.get("/api/check-auth", verifyAdmin, (req, res) => {
